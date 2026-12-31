@@ -17,7 +17,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'actual_cash',
     'cash_difference',
     'status',
-    'notes'
+    'notes',
 ])]
 class Shift extends Model
 {
@@ -27,8 +27,8 @@ class Shift extends Model
     protected function casts(): array
     {
         return [
-            'opened_at'=> 'datetime',
-            'closed_at'=> 'datetime',
+            'opened_at' => 'datetime',
+            'closed_at' => 'datetime',
             'opening_cash' => 'decimal:2',
             'expected_cash' => 'decimal:2',
             'actual_cash' => 'decimal:2',
@@ -36,21 +36,23 @@ class Shift extends Model
             'status' => ShiftStatus::class,
         ];
     }
+
     /**
      * @return BelongsTo<User, $this>
      */
-    public function user():BelongsTo
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
+
     /**
      * @return HasMany<CashMovement, $this>
-     *
      */
     public function cashMovements(): HasMany
     {
         return $this->hasMany(CashMovement::class);
     }
+
     /**
      * @return HasMany<Order, $this>
      */
@@ -58,6 +60,7 @@ class Shift extends Model
     {
         return $this->hasMany(Order::class);
     }
+
     /**
      * @return HasMany<Payment, $this>
      */
@@ -65,5 +68,4 @@ class Shift extends Model
     {
         return $this->hasMany(Payment::class);
     }
-
 }

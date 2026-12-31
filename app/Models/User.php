@@ -19,6 +19,9 @@ use Laravel\Sanctum\HasApiTokens;
  * @property int $id
  * @property string $name
  * @property string $email
+ * @property UserRole $role
+ * @property string|null $pin_code
+ * @property bool $is_active
  * @property Carbon|null $email_verified_at
  * @property string $password
  * @property string|null $remember_token
@@ -30,7 +33,7 @@ use Laravel\Sanctum\HasApiTokens;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, HasApiTokens ,Notifiable;
+    use HasApiTokens, HasFactory, Notifiable;
 
     /**
      * Get the attributes that should be cast.
@@ -48,6 +51,19 @@ class User extends Authenticatable
         ];
     }
 
+    public function hasRole(UserRole $role): bool
+    {
+        return $this->role === $role;
+    }
+
+    /**
+     * @param  list<UserRole>  $roles
+     */
+    public function hasAnyRole(array $roles): bool
+    {
+        return in_array($this->role, $roles, true);
+    }
+
     /**
      * @return HasMany<Shift, $this>
      */
@@ -55,27 +71,28 @@ class User extends Authenticatable
     {
         return $this->hasMany(Shift::class);
     }
+
     /**
      * @return HasMany<CashMovement, $this>
      */
-    public function cashMovements():HasMany
+    public function cashMovements(): HasMany
     {
         return $this->hasMany(CashMovement::class);
     }
+
     /**
      * @return HasMany<Order, $this>
      */
-    public function orders():HasMany
+    public function orders(): HasMany
     {
         return $this->hasMany(Order::class, 'cashier_id');
     }
+
     /**
      * @return HasMany<StockMovement, $this>
-     *
      */
-    public function stockMovements():HasMany
+    public function stockMovements(): HasMany
     {
         return $this->hasMany(StockMovement::class);
     }
-
 }

@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'name',
     'slug',
     'sort_order',
-    'is_active'
+    'is_active',
 ])]
 class Category extends Model
 {
@@ -24,6 +24,7 @@ class Category extends Model
             'is_active' => 'boolean',
         ];
     }
+
     /**
      * @return HasMany<Product, $this>
      */

@@ -58,7 +58,7 @@ class Product extends Model
     public function modifierGroups(): BelongsToMany
     {
         return $this->belongsToMany(ModifierGroup::class, 'product_modifier_group')
-            ->withPivot('sort_order')   
+            ->withPivot('sort_order')
             ->orderByPivot('sort_order');
     }
 }

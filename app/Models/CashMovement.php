@@ -18,6 +18,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class CashMovement extends Model
 {
     public const UPDATED_AT = null;
+
     /**
      * @return array<string, string>
      */
