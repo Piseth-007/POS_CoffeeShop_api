@@ -25,6 +25,7 @@ class StoreModifierRequest extends FormRequest
     public function rules(): array
     {
         $group = $this->route('modifier_group');
+
         return [
             'name' => [
                 'required',

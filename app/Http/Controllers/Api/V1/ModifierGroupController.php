@@ -26,6 +26,7 @@ class ModifierGroupController extends Controller
             $search = $request->string('search')->toString();
             $query->whereLike('name', "%{$search}%");
         }
+
         return ModifierGroupResource::collection($query->get());
     }
 
@@ -69,6 +70,7 @@ class ModifierGroupController extends Controller
     public function destroy(ModifierGroup $modifierGroup): Response
     {
         $modifierGroup->delete();
+
         return response()->noContent();
     }
 }

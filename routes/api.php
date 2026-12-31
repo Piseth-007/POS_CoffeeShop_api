@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\ModifierController;
 use App\Http\Controllers\Api\V1\ModifierGroupController;
+use App\Http\Controllers\Api\V1\PosMenuController;
 use App\Http\Controllers\Api\V1\ProductController;
 use App\Http\Controllers\Api\V1\ProductVariantController;
 use App\Http\Controllers\Api\V1\UserController;
@@ -45,6 +46,8 @@ Route::prefix('v1')->group(function (): void {
         Route::apiResource('products', ProductController::class)
             ->only(['index', 'show'])
             ->names('api.v1.products');
+        Route::get('pos/menu', PosMenuController::class)
+            ->name('api.v1.pos.menu');
     });
 
     Route::middleware(['auth:sanctum', 'active', 'role:admin,manager'])->group(function (): void {
