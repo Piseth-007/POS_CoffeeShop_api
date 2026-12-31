@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\CategoryController;
+use App\Http\Controllers\Api\V1\ModifierController;
+use App\Http\Controllers\Api\V1\ModifierGroupController;
 use App\Http\Controllers\Api\V1\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -26,5 +29,29 @@ Route::prefix('v1')->group(function (): void {
         Route::apiResource('users', UserController::class)
             ->only(['index', 'store', 'show', 'update'])
             ->names('api.v1.users');
+    });
+    Route::middleware(['auth:sanctum', 'active'])->group(function (): void {
+        Route::apiResource('categories', CategoryController::class)
+            ->only(['index', 'show'])
+            ->names('api.v1.categories');
+
+        Route::apiResource('modifier-groups', ModifierGroupController::class)
+            ->only(['index', 'show'])
+            ->names('api.v1.modifier-groups');
+    });
+
+    Route::middleware(['auth:sanctum', 'active', 'role:admin,manager'])->group(function (): void {
+        Route::apiResource('categories', CategoryController::class)
+            ->only(['store', 'update', 'destroy'])
+            ->names('api.v1.categories');
+
+        Route::apiResource('modifier-groups', ModifierGroupController::class)
+            ->only(['store', 'update', 'destroy'])
+            ->names('api.v1.modifier-groups');
+
+        Route::apiResource('modifier-groups.modifiers', ModifierController::class)
+            ->only(['store', 'update', 'destroy'])
+            ->scoped()
+            ->names('api.v1.modifier-groups.modifiers');
     });
 });

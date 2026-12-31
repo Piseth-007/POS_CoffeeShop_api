@@ -9,6 +9,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 
+/**
+ * @property ModifierSelectionType $selection_type
+ * @property-read Pivot|null $pivot
+ */
 #[Fillable([
     'name',
     'selection_type',
